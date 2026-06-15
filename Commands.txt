@@ -1,0 +1,82 @@
+
+Enterprise Network Configuration Commands
+
+
+
+PART A: RIP Routing Configuration
+
+1. Computing Router:
+enable
+configure terminal
+router rip
+version 2
+network 192.168.1.0
+network 11.0.0.0
+network 12.0.0.0
+no auto-summary
+exit
+
+2. Business Router:
+enable
+configure terminal
+router rip
+version 2
+network 192.168.2.0
+network 10.0.0.0
+network 12.0.0.0
+no auto-summary
+exit
+
+3. Science Router:
+enable
+configure terminal
+router rip
+version 2
+network 192.168.3.0
+network 10.0.0.0
+network 11.0.0.0
+no auto-summary
+exit
+
+
+
+PART B: EIGRP Routing Configuration
+
+(Note: RIP was removed prior to configuring EIGRP to prevent conflicts)
+
+1. Computing Router:
+enable
+configure terminal
+no router rip
+router eigrp 10
+network 192.168.1.0
+network 11.0.0.0
+network 12.0.0.0
+no auto-summary
+exit
+end
+
+2. Business Router:
+enable
+configure terminal
+no router rip
+router eigrp 10
+network 192.168.2.0
+network 10.0.0.0
+network 12.0.0.0
+no auto-summary
+exit
+end
+
+3. Science Router:
+enable
+configure terminal
+no router rip
+router eigrp 10
+network 192.168.3.0
+network 10.0.0.0
+network 11.0.0.0
+no auto-summary
+exit
+end
+
